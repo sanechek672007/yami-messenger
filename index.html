@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yami Messenger</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;
+
+ min-height:100vh;
+
+ background:#08070c;
+
+ color:#f5efff;
+
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+}
+
+header{
+
+ display:flex;justify-content:space-between;
+
+ align-items:center;padding:22px 7%;
+
+ border-bottom:1px solid #292032;
+
+}
+
+.logo{font-size:25px;font-weight:800;letter-spacing:3px}
+
+.logo span{color:#ae7aff}
+
+nav a{color:#c9bdd8;text-decoration:none;margin-left:20px}
+
+.hero{
+
+ min-height:78vh;display:flex;flex-direction:column;
+
+ align-items:center;justify-content:center;text-align:center;
+
+ padding:35px 20px;
+
+}
+
+.crystal{
+
+ font-size:76px;
+
+ filter:drop-shadow(0 0 25px #9b55ff);
+
+ animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+ 50%{transform:translateY(-12px)}
+
+}
+
+h1{font-size:clamp(42px,9vw,76px);margin:18px 0}
+
+h1 span{color:#b889ff}
+
+.subtitle{
+
+ color:#a99bb8;max-width:480px;
+
+ font-size:17px;line-height:1.7;
+
+}
+
+.buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+
+button{
+
+ padding:15px 25px;border-radius:14px;
+
+ font-size:16px;font-weight:650;cursor:pointer;
+
+}
+
+.primary{
+
+ background:linear-gradient(135deg,#a66aff,#7137b8);
+
+ color:white;border:0;
+
+ box-shadow:0 0 25px #8c4bdd55;
+
+}
+
+.secondary{
+
+ background:#17121f;color:#eee0ff;
+
+ border:1px solid #49345f;
+
+}
+
+.glass{
+
+ margin-top:55px;padding:22px;
+
+ width:min(440px,90vw);
+
+ background:#ffffff08;
+
+ border:1px solid #ffffff20;
+
+ border-radius:22px;
+
+ backdrop-filter:blur(16px);
+
+ box-shadow:0 15px 60px #7c39bd20;
+
+}
+
+.glass h3{margin-top:0}
+
+.feature{color:#c6b6d8;line-height:2}
+
+footer{text-align:center;padding:25px;color:#776b85;font-size:13px}
+
+.modal{
+
+ display:none;position:fixed;inset:0;
+
+ background:#000b;align-items:center;
+
+ justify-content:center;padding:20px;
+
+}
+
+.modal-box{
+
+ background:#17111f;border:1px solid #67418a;
+
+ border-radius:20px;padding:25px;
+
+ width:min(360px,100%);
+
+}
+
+.modal-box input{
+
+ width:100%;padding:14px;margin:9px 0;
+
+ background:#09070e;border:1px solid #49345f;
+
+ border-radius:10px;color:white;font-size:16px;
+
+}
+
+.close{float:right;background:none;color:white;border:0}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">YAMI<span>✦</span></div>
+
+ <nav><a href="#features">О проекте</a></nav>
+
+</header>
+
+<main class="hero">
+
+ <div class="crystal">💎</div>
+
+ <h1>Welcome to <span>Yami</span></h1>
+
+ <p class="subtitle">
+
+ Твоё пространство для общения.
+
+ Новые знакомства, сообщения и кристальная эстетика
+
+ в одном месте.
+
+ </p>
+
+ <div class="buttons">
+
+  <button class="primary" onclick="openModal('register')">Создать аккаунт</button>
+
+  <button class="secondary" onclick="openModal('login')">Войти</button>
+
+ </div>
+
+ <section class="glass" id="features">
+
+  <h3>✦ Yami Messenger</h3>
+
+  <div class="feature">
+
+   ◈ Личные сообщения<br>
+
+   ◈ Yami Friends<br>
+
+   ◈ Yami Crystal Collection<br>
+
+   ◈ Твоя индивидуальная тема
+
+  </div>
+
+ </section>
+
+</main>
+
+<footer>Yami Messenger © 2026 · Made with 💜</footer>
+
+<div class="modal" id="modal">
+
+ <div class="modal-box">
+
+  <button class="close" onclick="closeModal()">✕</button>
+
+  <h2 id="modalTitle">Yami</h2>
+
+  <p id="modalText">Добро пожаловать!</p>
+
+  <input placeholder="Номер телефона">
+
+  <input placeholder="Пароль" type="password">
+
+  <button class="primary" style="width:100%" onclick="alert('Демо-интерфейс. Регистрация появится после подключения сервера.')">Продолжить</button>
+
+ </div>
+
+</div>
+
+<script>
+
+function openModal(type){
+
+ document.getElementById('modal').style.display='flex';
+
+ document.getElementById('modalTitle').textContent=
+
+ type==='register'?'Создать аккаунт':'Войти в Yami';
+
+ document.getElementById('modalText').textContent=
+
+ type==='register'?'Добро пожаловать в Yami!':'Рады снова тебя видеть!';
+
+}
+
+function closeModal(){
+
+ document.getElementById('modal').style.display='none';
+
+}
+
+</script>
+
+</body>
+
+</html>
