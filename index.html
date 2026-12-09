@@ -1,12 +1,14 @@
+
+
 <!DOCTYPE html>
 
-<html lang=«ru»>
+<html lang="ru">
 
 <head>
 
-<meta charset=«UTF-8»>
+<meta charset="UTF-8">
 
-<meta name=«viewport» content=«width=device-width, initial-scale=1.0»>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Yami Messenger</title>
 
@@ -16,17 +18,29 @@
 
 body{
 
- margin:0;min-height:100vh;background:#08070c;
+ margin:0;
 
- color:#f5efff;font-family:-apple-system,BlinkMacSystemFont,»Segoe UI»,sans-serif;
+ min-height:100vh;
+
+ background:#08070c;
+
+ color:#f5efff;
+
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 
 }
 
 header{
 
- display:flex;justify-content:space-between;align-items:center;
+ display:flex;
 
- padding:22px 7%;border-bottom:1px solid #292032;
+ justify-content:space-between;
+
+ align-items:center;
+
+ padding:22px 7%;
+
+ border-bottom:1px solid #292032;
 
 }
 
@@ -36,27 +50,71 @@ header{
 
 .hero{
 
- min-height:78vh;display:flex;flex-direction:column;
+ min-height:78vh;
 
- align-items:center;justify-content:center;text-align:center;padding:35px 20px;
+ display:flex;
+
+ flex-direction:column;
+
+ align-items:center;
+
+ justify-content:center;
+
+ text-align:center;
+
+ padding:35px 20px;
 
 }
 
-.crystal{font-size:76px;filter:drop-shadow(0 0 25px #9b55ff)}
+.crystal{
+
+ font-size:76px;
+
+ filter:drop-shadow(0 0 25px #9b55ff);
+
+}
 
 h1{font-size:clamp(42px,9vw,76px);margin:18px 0}
 
 h1 span{color:#b889ff}
 
-.subtitle{color:#a99bb8;max-width:480px;font-size:17px;line-height:1.7}
+.subtitle{
 
-.buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+ color:#a99bb8;
+
+ max-width:480px;
+
+ font-size:17px;
+
+ line-height:1.7;
+
+}
+
+.buttons{
+
+ display:flex;
+
+ gap:12px;
+
+ flex-wrap:wrap;
+
+ justify-content:center;
+
+ margin-top:30px;
+
+}
 
 button{
 
- padding:15px 25px;border-radius:14px;font-size:16px;
+ padding:15px 25px;
 
- font-weight:650;cursor:pointer;
+ border-radius:14px;
+
+ font-size:16px;
+
+ font-weight:650;
+
+ cursor:pointer;
 
 }
 
@@ -64,55 +122,133 @@ button{
 
  background:linear-gradient(135deg,#a66aff,#7137b8);
 
- color:white;border:0;box-shadow:0 0 25px #8c4bdd55;
+ color:white;
+
+ border:0;
+
+ box-shadow:0 0 25px #8c4bdd55;
 
 }
 
-.secondary{background:#17121f;color:#eee0ff;border:1px solid #49345f}
+.secondary{
+
+ background:#17121f;
+
+ color:#eee0ff;
+
+ border:1px solid #49345f;
+
+}
 
 .glass{
 
- margin-top:45px;padding:22px;width:min(440px,90vw);
+ margin-top:35px;
 
- background:#ffffff08;border:1px solid #ffffff20;
+ padding:22px;
 
- border-radius:22px;backdrop-filter:blur(16px);
+ width:min(440px,90vw);
+
+ background:#ffffff08;
+
+ border:1px solid #ffffff20;
+
+ border-radius:22px;
+
+ backdrop-filter:blur(16px);
 
 }
 
 .feature{color:#c6b6d8;line-height:2}
 
-footer{text-align:center;padding:25px;color:#776b85;font-size:13px}
+footer{
+
+ text-align:center;
+
+ padding:25px;
+
+ color:#776b85;
+
+ font-size:13px;
+
+}
 
 .modal{
 
- display:none;position:fixed;inset:0;background:#000b;
+ display:none;
 
- align-items:center;justify-content:center;padding:20px;z-index:5;
+ position:fixed;
+
+ inset:0;
+
+ background:#000b;
+
+ align-items:center;
+
+ justify-content:center;
+
+ padding:20px;
+
+ z-index:5;
 
 }
 
 .modal-box{
 
- background:#17111f;border:1px solid #67418a;
+ background:#17111f;
 
- border-radius:20px;padding:25px;width:min(360px,100%);
+ border:1px solid #67418a;
+
+ border-radius:20px;
+
+ padding:25px;
+
+ width:min(360px,100%);
 
 }
 
 .modal-box input{
 
- width:100%;padding:14px;margin:9px 0;
+ width:100%;
 
- background:#09070e;border:1px solid #49345f;
+ padding:14px;
 
- border-radius:10px;color:white;font-size:16px;
+ margin:9px 0;
+
+ background:#09070e;
+
+ border:1px solid #49345f;
+
+ border-radius:10px;
+
+ color:white;
+
+ font-size:16px;
 
 }
 
-.close{float:right;background:none;color:white;border:0;padding:5px}
+.close{
 
-#status{color:#c9a8ff;line-height:1.5;overflow-wrap:anywhere}
+ float:right;
+
+ background:none;
+
+ color:white;
+
+ border:0;
+
+ padding:5px;
+
+}
+
+#status{
+
+ color:#c9a8ff;
+
+ line-height:1.5;
+
+ overflow-wrap:anywhere;
+
+}
 
 #account{display:none}
 
@@ -121,19 +257,20 @@ footer{text-align:center;padding:25px;color:#776b85;font-size:13px}
 </head>
 
 <body>
+
 <header>
 
- <div class=«logo»>YAMI<span>✦</span></div>
+ <div class="logo">YAMI<span>✦</span></div>
 
 </header>
 
-<main class=«hero»>
+<main class="hero">
 
- <div class=«crystal»>💎</div>
+ <div class="crystal">💎</div>
 
  <h1>Welcome to <span>Yami</span></h1>
 
- <p class=«subtitle»>
+ <p class="subtitle">
 
  Твоё пространство для общения.
 
@@ -143,29 +280,37 @@ footer{text-align:center;padding:25px;color:#776b85;font-size:13px}
 
  </p>
 
- <div class=«buttons» id=«authButtons»>
+ <div class="buttons" id="authButtons">
 
-  <button class=«primary» onclick=«openModal(‘register’)»>Создать аккаунт</button>
+  <button class="primary" onclick="openModal('register')">
 
-  <button class=«secondary» onclick=«openModal(‘login’)»>Войти</button>
+   Создать аккаунт
+
+  </button>
+
+  <button class="secondary" onclick="openModal('login')">
+
+   Войти
+
+  </button>
 
  </div>
 
- <section class=«glass» id=«account»>
+ <section class="glass" id="account">
 
   <h3>✦ Добро пожаловать в Yami!</h3>
 
-  <p id=«profileName»></p>
+  <p id="profileName"></p>
 
-  <button class=«secondary» onclick=«logout()»>Выйти</button>
+  <button class="secondary" onclick="logout()">Выйти</button>
 
  </section>
 
- <section class=«glass»>
+ <section class="glass">
 
   <h3>✦ Yami Messenger</h3>
 
-  <div class=«feature»>
+  <div class="feature">
 
    ◈ Личные сообщения<br>
 
@@ -181,146 +326,274 @@ footer{text-align:center;padding:25px;color:#776b85;font-size:13px}
 
 </main>
 
-<footer>Yami Messenger © 2026 · Made with 💜</footer>
+<footer>
 
-<div class=«modal» id=«modal»>
+ Yami Messenger © 2026 · Made with 💜
 
- <div class=«modal-box»>
+</footer>
 
-  <button class=«close» onclick=«closeModal()»>✕</button>
+<div class="modal" id="modal">
 
-  <h2 id=«modalTitle»>Yami</h2>
+ <div class="modal-box">
 
-  <p id=«modalText»></p>
+  <button class="close" onclick="closeModal()">✕</button>
 
-  <div id=«usernameField»>
+  <h2 id="modalTitle">Yami</h2>
 
-   <input id=«username» placeholder=«Уникальный @username»>
+  <p id="modalText"></p>
+
+  <div id="usernameField">
+
+   <input id="username" placeholder="Уникальный @username">
 
   </div>
 
-  <input id=«email» type=«email» placeholder=«Электронная почта»>
+  <input id="email" type="email" placeholder="Электронная почта">
 
-  <input id=«password» type=«password» placeholder=«Пароль»>
+  <input id="password" type="password" placeholder="Пароль">
 
-  <button class=«primary» id=«submitButton»
+  <button class="primary" id="submitButton"
 
-   style=«width:100%» onclick=«submitAuth()»>Продолжить</button>
+   style="width:100%" onclick="submitAuth()">
 
-  <p id=«status»></p>
+   Продолжить
+
+  </button>
+
+  <p id="status"></p>
 
  </div>
 
 </div>
-<script src=«https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2»></script>
-const SUPABASE_URL = «https://exssfzwkbslkjznricwq.supabase.co/rest/v1/»;
-const SUPABASE_KEY = "sb_publishable_KNKB83sUk-d9W50qQO07Gg_PlZH6GGA";
-const client = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-let authMode = "login";
-</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL = "https://exssfzwkbslkjznricwq.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_KNKB83sUk-d9W50qQO07Gg_PlZH6GGA";
+
+const client = window.supabase.createClient(
+
+ SUPABASE_URL,
+
+ SUPABASE_KEY
+
+);
+
+let authMode = "login";
+
+// REGISTRATION AND LOGIN
+
 async function submitAuth(){
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
-const username = document.getElementById("username").value.trim().toLowerCase();
-const status = document.getElementById("status");
-const button = document.getElementById("submitButton");
 
-if(!email || !password){
-status.textContent = "Заполни почту и пароль.";
-return;
-}
+ const email = document.getElementById("email").value.trim();
 
-if(password.length < 6){
-status.textContent = "Пароль должен содержать минимум 6 символов.";
-return;
-}
+ const password = document.getElementById("password").value;
 
-if(authMode === "register" && !/^[a-z0-9_]{3,20}$/.test(username)){
-status.textContent = "Username: 3–20 символов, английские буквы, цифры и _";
-return;
-}
+ const username = document.getElementById("username").value.trim().toLowerCase();
 
-button.disabled = true;
-status.textContent = "Подключаемся...";
+ const status = document.getElementById("status");
 
-try{
-let result;
+ const button = document.getElementById("submitButton");
 
-if(authMode === "register"){
-  result = await client.auth.signUp({
-    email,
-    password,
-    options:{data:{username}}
-  });
-}else{
-  result = await client.auth.signInWithPassword({
-    email,
-    password
-  });
-}
+ if(!email || !password){
 
-if(result.error) throw result.error;
+  status.textContent = "Заполни почту и пароль.";
 
-if(authMode === "register" && !result.data.session){
-  status.textContent = "Аккаунт создан! Проверь почту и подтверди адрес.";
   return;
+
+ }
+
+ if(password.length < 6){
+
+  status.textContent = "Пароль должен содержать минимум 6 символов.";
+
+  return;
+
+ }
+
+ if(authMode === "register" && !/^[a-z0-9_]{3,20}$/.test(username)){
+
+  status.textContent = "Username: 3–20 символов, английские буквы, цифры и _";
+
+  return;
+
+ }
+
+ button.disabled = true;
+
+ status.textContent = "Подключаемся...";
+
+ try{
+
+  let result;
+
+  if(authMode === "register"){
+
+   result = await client.auth.signUp({
+
+    email: email,
+
+    password: password,
+
+    options:{
+
+     data:{username:username}
+
+    }
+
+   });
+
+  }else{
+
+   result = await client.auth.signInWithPassword({
+
+    email: email,
+
+    password: password
+
+   });
+
+  }
+
+  if(result.error) throw result.error;
+
+  if(authMode === "register" && !result.data.session){
+
+   status.textContent = "Аккаунт создан! Проверь почту и подтверди адрес.";
+
+   return;
+
+  }
+
+  closeModal();
+
+  await showAccount();
+
+ }catch(error){
+
+  status.textContent = "Ошибка: " + error.message;
+
+ }finally{
+
+  button.disabled = false;
+
+ }
+
 }
 
-closeModal();
-await showAccount();
-}catch(error){
-status.textContent = "Ошибка: " + error.message;
-}finally{
-button.disabled = false;
-}
-}
+// USER PROFILE
 
 async function showAccount(){
-const {data:{user}} = await client.auth.getUser();
-if(!user) return;
 
-const {data:profile} = await client
-.from("profiles")
-.select("username")
-.eq("id",user.id)
-.maybeSingle();
+ try{
 
-document.getElementById("authButtons").style.display = "none";
-document.getElementById("account").style.display = "block";
-document.getElementById("profileName").textContent =
-profile ? "@" + profile.username : user.email;
+  const {data,error} = await client.auth.getUser();
+
+  if(error) throw error;
+
+  const user = data.user;
+
+  if(!user) return;
+
+  const {data:profile,error:profileError} = await client
+
+   .from("profiles")
+
+   .select("username")
+
+   .eq("id",user.id)
+
+   .maybeSingle();
+
+  if(profileError) throw profileError;
+
+  const name = profile?.username || user.user_metadata?.username || user.email;
+
+  document.getElementById("authButtons").style.display = "none";
+
+  document.getElementById("account").style.display = "block";
+
+  document.getElementById("profileName").textContent = "@" + name;
+
+ }catch(error){
+
+  console.error("Profile error:",error);
+
+ }
+
 }
+
+// LOGOUT
 
 async function logout(){
-await client.auth.signOut();
-document.getElementById("account").style.display = "none";
-document.getElementById("authButtons").style.display = "flex";
+
+ const {error} = await client.auth.signOut();
+
+ if(error){
+
+  alert(error.message);
+
+  return;
+
+ }
+
+ document.getElementById("account").style.display = "none";
+
+ document.getElementById("authButtons").style.display = "flex";
+
 }
+
+// MODAL
+
 function openModal(type){
-  authMode = type;
-  document.getElementById("modal").style.display = "flex";
-  document.getElementById("modalTitle").textContent =
-    type === "register" ? "Создать аккаунт" : "Войти в Yami";
-  document.getElementById("modalText").textContent =
-    type === "register" ? "Добро пожаловать в Yami!" : "Рады снова тебя видеть!";
-  document.getElementById("usernameField").style.display =
-    type === "register" ? "block" : "none";
-  document.getElementById("status").textContent = "";
+
+ authMode = type;
+
+ document.getElementById("modal").style.display = "flex";
+
+ document.getElementById("modalTitle").textContent =
+
+  type === "register" ? "Создать аккаунт" : "Войти в Yami";
+
+ document.getElementById("modalText").textContent =
+
+  type === "register" ? "Добро пожаловать в Yami!" : "Рады снова тебя видеть!";
+
+ document.getElementById("usernameField").style.display =
+
+  type === "register" ? "block" : "none";
+
+ document.getElementById("status").textContent = "";
+
 }
 
 function closeModal(){
-  document.getElementById("modal").style.display = "none";
+
+ document.getElementById("modal").style.display = "none";
+
 }
 
-client.auth.onAuthStateChange((event, session)=>{
-  if(session) setTimeout(showAccount, 0);
+// AUTH STATE
+
+client.auth.onAuthStateChange((event,session)=>{
+
+ if(session){
+
+  setTimeout(showAccount,0);
+
+ }
+
 });
 
 showAccount();
+
 </script>
+
 </body>
+
 </html>
