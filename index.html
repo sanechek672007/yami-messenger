@@ -490,42 +490,26 @@ async function submitAuth(){
 
 async function showAccount(){
 
- try{
+ const {data:{user},error} = await client.auth.getUser();
 
-  const {data,error} = await client.auth.getUser();
+ if(error || !user) return;
 
-  if(error) throw error;
+ const {data:profile,error:profileError} = await client
+  .from("profiles")
+  .select("username")
+  .eq("id",user.id)
+  .maybeSingle();
 
-  const user = data.user;
+ document.getElementById("authButtons").style.display = "none";
+ document.getElementById("account").style.display = "block";
 
-  if(!user) return;
+ const username =
+  profile?.username ||
+  user.user_metadata?.username ||
+  user.email;
 
-  const {data:profile,error:profileError} = await client
-
-   .from("profiles")
-
-   .select("username")
-
-   .eq("id",user.id)
-
-   .maybeSingle();
-
-  if(profileError) throw profileError;
-
-  const name = profile?.username || user.user_metadata?.username || user.email;
-
-  document.getElementById("authButtons").style.display = "none";
-
-  document.getElementById("account").style.display = "block";
-
-  document.getElementById("profileName").textContent = "@" + name;
-
- }catch(error){
-
-  console.error("Profile error:",error);
-
- }
-
+ document.getElementById("profileName").textContent =
+  "@" + username;
 }
 
 // LOGOUT
