@@ -364,6 +364,22 @@ footer{
 
    <p id="searchResult"></p>
 
+   <button
+
+    class="primary"
+
+    id="addFriendButton"
+
+    onclick="sendFriendRequest()"
+
+    style="display:none;width:100%;margin-bottom:15px"
+
+   >
+
+    💜 Добавить в друзья
+
+   </button>
+
   </div>
 
   <button class="secondary" onclick="logout()">
@@ -461,6 +477,10 @@ const client = window.supabase.createClient(
 );
 
 let authMode = "login";
+
+let foundUserId = null;
+
+let foundUsername = null;
 
 // REGISTRATION AND LOGIN
 
@@ -620,7 +640,15 @@ async function searchUser(){
 
  const button = document.getElementById("searchButton");
 
+ const addButton = document.getElementById("addFriendButton");
+
  const username = input.value.trim().replace(/^@/,"").toLowerCase();
+
+ foundUserId = null;
+
+ foundUsername = null;
+
+ addButton.style.display = "none";
 
  if(!username){
 
@@ -648,7 +676,7 @@ async function searchUser(){
 
    .from("profiles")
 
-   .select("username")
+   .select("id,username")
 
    .eq("username",username)
 
@@ -664,11 +692,165 @@ async function searchUser(){
 
   }
 
+  const {data:userData,error:userError} = await client.auth.getUser();
+
+  if(userError) throw userError;
+
+  if(!userData.user) throw new Error("Сначала войди в аккаунт.");
+
+  if(data.id === userData.user.id){
+
+   result.textContent = "💜 Это твой собственный профиль!";
+
+   return;
+
+  }
+
+  foundUserId = data.id;
+
+  foundUsername = data.username;
+
   result.textContent = "💜 Найден пользователь: @" + data.username;
+
+  addButton.style.display = "block";
 
  }catch(error){
 
   result.textContent = "Ошибка поиска: " + error.message;
+
+ }finally{
+
+  button.disabled = false;
+
+ }
+
+}
+
+// SEND FRIEND REQUEST
+
+async function sendFriendRequest(){
+
+ const button = document.getElementById("addFriendButton");
+
+ const result = document.getElementById("searchResult");
+
+ if(!foundUserId){
+
+  result.textContent = "Сначала найди пользователя.";
+
+  return;
+
+ }
+
+ button.disabled = true;
+
+ result.textContent = "💜 Отправляем заявку...";
+
+ try{
+
+  const {data:userData,error:userError} = await client.auth.getUser();
+
+  if(userError) throw userError;
+
+  const currentUser = userData.user;
+
+  if(!currentUser){
+
+   throw new Error("Сначала войди в аккаунт.");
+
+  }
+
+  if(currentUser.id === foundUserId){
+
+   throw new Error("Нельзя добавить самого себя.");
+
+  }
+
+  // Проверяем, не отправляли ли мы уже заявку
+
+  const {data:outgoing,error:outgoingError} = await client
+
+   .from("friend_requests")
+
+   .select("id,status")
+
+   .eq("sender_id",currentUser.id)
+
+   .eq("receiver_id",foundUserId)
+
+   .maybeSingle();
+
+  if(outgoingError) throw outgoingError;
+
+  if(outgoing){
+
+   if(outgoing.status === "pending"){
+
+    result.textContent = "💜 Заявка этому пользователю уже отправлена.";
+
+   }else if(outgoing.status === "accepted"){
+
+    result.textContent = "💜 Вы уже друзья!";
+
+   }else{
+
+    result.textContent = "Эта заявка уже была отклонена.";
+
+   }
+
+   return;
+
+  }
+
+  // Проверяем встречную заявку
+
+  const {data:incoming,error:incomingError} = await client
+
+   .from("friend_requests")
+
+   .select("id,status")
+
+   .eq("sender_id",foundUserId)
+
+   .eq("receiver_id",currentUser.id)
+
+   .maybeSingle();
+
+  if(incomingError) throw incomingError;
+
+  if(incoming && incoming.status === "pending"){
+
+   result.textContent = "💜 Этот пользователь уже отправил тебе заявку. Скоро добавим входящие заявки!";
+
+   return;
+
+  }
+
+  // Создаём заявку
+
+  const {error:insertError} = await client
+
+   .from("friend_requests")
+
+   .insert({
+
+    sender_id:currentUser.id,
+
+    receiver_id:foundUserId,
+
+    status:"pending"
+
+   });
+
+  if(insertError) throw insertError;
+
+  result.textContent = "💜 Заявка отправлена пользователю @" + foundUsername + "!";
+
+  button.style.display = "none";
+
+ }catch(error){
+
+  result.textContent = "Ошибка отправки: " + error.message;
 
  }finally{
 
@@ -699,6 +881,12 @@ async function logout(){
  document.getElementById("searchResult").textContent = "";
 
  document.getElementById("searchUsername").value = "";
+
+ document.getElementById("addFriendButton").style.display = "none";
+
+ foundUserId = null;
+
+ foundUsername = null;
 
 }
 
