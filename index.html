@@ -144,7 +144,7 @@ button:disabled{opacity:.5;cursor:wait}
 
 .glass{
 
- margin-top:35px;
+ margin-top:25px;
 
  padding:22px;
 
@@ -242,7 +242,7 @@ footer{
 
 }
 
-#status,#searchResult{
+#status,#searchResult,#requestStatus{
 
  color:#c9a8ff;
 
@@ -279,6 +279,60 @@ footer{
  padding:10px;
 
  min-height:35px;
+
+}
+
+.request-card{
+
+ background:#100c17;
+
+ border:1px solid #49345f;
+
+ border-radius:14px;
+
+ padding:15px;
+
+ margin:12px 0;
+
+ text-align:left;
+
+}
+
+.request-name{
+
+ color:#e4d1ff;
+
+ font-weight:700;
+
+ margin-bottom:12px;
+
+ overflow-wrap:anywhere;
+
+}
+
+.request-actions{
+
+ display:flex;
+
+ gap:8px;
+
+}
+
+.request-actions button{
+
+ flex:1;
+
+ padding:11px 8px;
+
+ font-size:14px;
+
+}
+
+.request-empty{
+
+ color:#a99bb8;
+
+ padding:15px 5px;
 
 }
 
@@ -379,6 +433,36 @@ footer{
     💜 Добавить в друзья
 
    </button>
+
+  </div>
+
+  <div style="margin-top:25px;border-top:1px solid #49345f;padding-top:15px">
+
+   <h3>💌 Входящие заявки</h3>
+
+   <button
+
+    class="secondary"
+
+    onclick="loadIncomingRequests()"
+
+    id="refreshRequestsButton"
+
+    style="width:100%"
+
+   >
+
+    ↻ Обновить заявки
+
+   </button>
+
+   <div id="incomingRequests">
+
+    <p class="request-empty">Загружаем заявки...</p>
+
+   </div>
+
+   <p id="requestStatus"></p>
 
   </div>
 
@@ -622,6 +706,8 @@ async function showAccount(){
 
   document.getElementById("profileName").textContent = "@" + name;
 
+  loadIncomingRequests();
+
  }catch(error){
 
   console.error("Profile error:",error);
@@ -766,8 +852,6 @@ async function sendFriendRequest(){
 
   }
 
-  // Проверяем, не отправляли ли мы уже заявку
-
   const {data:outgoing,error:outgoingError} = await client
 
    .from("friend_requests")
@@ -802,8 +886,6 @@ async function sendFriendRequest(){
 
   }
 
-  // Проверяем встречную заявку
-
   const {data:incoming,error:incomingError} = await client
 
    .from("friend_requests")
@@ -820,13 +902,11 @@ async function sendFriendRequest(){
 
   if(incoming && incoming.status === "pending"){
 
-   result.textContent = "💜 Этот пользователь уже отправил тебе заявку. Скоро добавим входящие заявки!";
+   result.textContent = "💜 Этот пользователь уже отправил тебе заявку. Посмотри входящие заявки!";
 
    return;
 
   }
-
-  // Создаём заявку
 
   const {error:insertError} = await client
 
@@ -860,6 +940,196 @@ async function sendFriendRequest(){
 
 }
 
+// LOAD INCOMING REQUESTS
+
+async function loadIncomingRequests(){
+
+ const container = document.getElementById("incomingRequests");
+
+ const refreshButton = document.getElementById("refreshRequestsButton");
+
+ const status = document.getElementById("requestStatus");
+
+ container.textContent = "Загружаем заявки...";
+
+ status.textContent = "";
+
+ refreshButton.disabled = true;
+
+ try{
+
+  const {data:userData,error:userError} = await client.auth.getUser();
+
+  if(userError) throw userError;
+
+  const user = userData.user;
+
+  if(!user){
+
+   container.textContent = "Войди в аккаунт, чтобы видеть заявки.";
+
+   return;
+
+  }
+
+  const {data:requests,error:requestsError} = await client
+
+   .from("friend_requests")
+
+   .select("id,sender_id,created_at")
+
+   .eq("receiver_id",user.id)
+
+   .eq("status","pending")
+
+   .order("created_at",{ascending:false});
+
+  if(requestsError) throw requestsError;
+
+  container.replaceChildren();
+
+  if(!requests || requests.length === 0){
+
+   const empty = document.createElement("p");
+
+   empty.className = "request-empty";
+
+   empty.textContent = "Пока нет входящих заявок 💜";
+
+   container.appendChild(empty);
+
+   return;
+
+  }
+
+  const senderIds = [...new Set(requests.map(request => request.sender_id))];
+
+  const {data:profiles,error:profilesError} = await client
+
+   .from("profiles")
+
+   .select("id,username")
+
+   .in("id",senderIds);
+
+  if(profilesError) throw profilesError;
+
+  const namesById = new Map(
+
+   (profiles || []).map(profile => [profile.id,profile.username])
+
+  );
+
+  requests.forEach(request => {
+
+   const card = document.createElement("div");
+
+   card.className = "request-card";
+
+   const name = document.createElement("div");
+
+   name.className = "request-name";
+
+   name.textContent = "💜 @" + (namesById.get(request.sender_id) || "пользователь");
+
+   const actions = document.createElement("div");
+
+   actions.className = "request-actions";
+
+   const acceptButton = document.createElement("button");
+
+   acceptButton.className = "primary";
+
+   acceptButton.textContent = "Принять";
+
+   acceptButton.addEventListener("click",() => {
+
+    respondToRequest(request.id,"accepted");
+
+   });
+
+   const rejectButton = document.createElement("button");
+
+   rejectButton.className = "secondary";
+
+   rejectButton.textContent = "Отклонить";
+
+   rejectButton.addEventListener("click",() => {
+
+    respondToRequest(request.id,"rejected");
+
+   });
+
+   actions.appendChild(acceptButton);
+
+   actions.appendChild(rejectButton);
+
+   card.appendChild(name);
+
+   card.appendChild(actions);
+
+   container.appendChild(card);
+
+  });
+
+ }catch(error){
+
+  container.textContent = "Ошибка загрузки заявок: " + error.message;
+
+ }finally{
+
+  refreshButton.disabled = false;
+
+ }
+
+}
+
+// ACCEPT OR REJECT REQUEST
+
+async function respondToRequest(requestId,newStatus){
+
+ const status = document.getElementById("requestStatus");
+
+ status.textContent = newStatus === "accepted"
+
+  ? "💜 Принимаем заявку..."
+
+  : "Отклоняем заявку...";
+
+ try{
+
+  const {error} = await client.rpc(
+
+   "respond_to_friend_request",
+
+   {
+
+    p_request_id:requestId,
+
+    p_status:newStatus
+
+   }
+
+  );
+
+  if(error) throw error;
+
+  status.textContent = newStatus === "accepted"
+
+   ? "💜 Заявка принята! Теперь вы друзья."
+
+   : "Заявка отклонена.";
+
+  await loadIncomingRequests();
+
+ }catch(error){
+
+  status.textContent = "Ошибка: " + error.message;
+
+ }
+
+}
+
 // LOGOUT
 
 async function logout(){
@@ -883,6 +1153,10 @@ async function logout(){
  document.getElementById("searchUsername").value = "";
 
  document.getElementById("addFriendButton").style.display = "none";
+
+ document.getElementById("incomingRequests").textContent = "";
+
+ document.getElementById("requestStatus").textContent = "";
 
  foundUserId = null;
 
