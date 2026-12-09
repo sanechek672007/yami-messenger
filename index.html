@@ -118,6 +118,8 @@ button{
 
 }
 
+button:disabled{opacity:.5;cursor:wait}
+
 .primary{
 
  background:linear-gradient(135deg,#a66aff,#7137b8);
@@ -240,7 +242,7 @@ footer{
 
 }
 
-#status{
+#status,#searchResult{
 
  color:#c9a8ff;
 
@@ -251,6 +253,34 @@ footer{
 }
 
 #account{display:none}
+
+.search-input{
+
+ width:100%;
+
+ padding:14px;
+
+ background:#09070e;
+
+ border:1px solid #49345f;
+
+ border-radius:10px;
+
+ color:white;
+
+ font-size:16px;
+
+ margin:10px 0;
+
+}
+
+#searchResult{
+
+ padding:10px;
+
+ min-height:35px;
+
+}
 
 </style>
 
@@ -302,7 +332,45 @@ footer{
 
   <p id="profileName"></p>
 
-  <button class="secondary" onclick="logout()">Выйти</button>
+  <div style="margin-top:25px">
+
+   <h3>🔎 Найти пользователя</h3>
+
+   <input
+
+    id="searchUsername"
+
+    class="search-input"
+
+    placeholder="Введи @username"
+
+   >
+
+   <button
+
+    class="primary"
+
+    onclick="searchUser()"
+
+    style="margin-top:10px;width:100%"
+
+    id="searchButton"
+
+   >
+
+    Найти
+
+   </button>
+
+   <p id="searchResult"></p>
+
+  </div>
+
+  <button class="secondary" onclick="logout()">
+
+   Выйти
+
+  </button>
 
  </section>
 
@@ -352,9 +420,17 @@ footer{
 
   <input id="password" type="password" placeholder="Пароль">
 
-  <button class="primary" id="submitButton"
+  <button
 
-   style="width:100%" onclick="submitAuth()">
+   class="primary"
+
+   id="submitButton"
+
+   style="width:100%"
+
+   onclick="submitAuth()"
+
+  >
 
    Продолжить
 
@@ -436,9 +512,9 @@ async function submitAuth(){
 
    result = await client.auth.signUp({
 
-    email: email,
+    email:email,
 
-    password: password,
+    password:password,
 
     options:{
 
@@ -452,9 +528,9 @@ async function submitAuth(){
 
    result = await client.auth.signInWithPassword({
 
-    email: email,
+    email:email,
 
-    password: password
+    password:password
 
    });
 
@@ -490,26 +566,116 @@ async function submitAuth(){
 
 async function showAccount(){
 
- const {data:{user},error} = await client.auth.getUser();
+ try{
 
- if(error || !user) return;
+  const {data,error} = await client.auth.getUser();
 
- const {data:profile,error:profileError} = await client
-  .from("profiles")
-  .select("username")
-  .eq("id",user.id)
-  .maybeSingle();
+  if(error) throw error;
 
- document.getElementById("authButtons").style.display = "none";
- document.getElementById("account").style.display = "block";
+  const user = data.user;
 
- const username =
-  profile?.username ||
-  user.user_metadata?.username ||
-  user.email;
+  if(!user) return;
 
- document.getElementById("profileName").textContent =
-  "@" + username;
+  const {data:profile,error:profileError} = await client
+
+   .from("profiles")
+
+   .select("username")
+
+   .eq("id",user.id)
+
+   .maybeSingle();
+
+  if(profileError) throw profileError;
+
+  const name =
+
+   profile?.username ||
+
+   user.user_metadata?.username ||
+
+   user.email;
+
+  document.getElementById("authButtons").style.display = "none";
+
+  document.getElementById("account").style.display = "block";
+
+  document.getElementById("profileName").textContent = "@" + name;
+
+ }catch(error){
+
+  console.error("Profile error:",error);
+
+ }
+
+}
+
+// SEARCH USERS
+
+async function searchUser(){
+
+ const input = document.getElementById("searchUsername");
+
+ const result = document.getElementById("searchResult");
+
+ const button = document.getElementById("searchButton");
+
+ const username = input.value.trim().replace(/^@/,"").toLowerCase();
+
+ if(!username){
+
+  result.textContent = "Введи username.";
+
+  return;
+
+ }
+
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){
+
+  result.textContent = "Неверный формат username.";
+
+  return;
+
+ }
+
+ button.disabled = true;
+
+ result.textContent = "🔎 Ищем пользователя...";
+
+ try{
+
+  const {data,error} = await client
+
+   .from("profiles")
+
+   .select("username")
+
+   .eq("username",username)
+
+   .maybeSingle();
+
+  if(error) throw error;
+
+  if(!data){
+
+   result.textContent = "Пользователь не найден.";
+
+   return;
+
+  }
+
+  result.textContent = "💜 Найден пользователь: @" + data.username;
+
+ }catch(error){
+
+  result.textContent = "Ошибка поиска: " + error.message;
+
+ }finally{
+
+  button.disabled = false;
+
+ }
+
 }
 
 // LOGOUT
@@ -529,6 +695,10 @@ async function logout(){
  document.getElementById("account").style.display = "none";
 
  document.getElementById("authButtons").style.display = "flex";
+
+ document.getElementById("searchResult").textContent = "";
+
+ document.getElementById("searchUsername").value = "";
 
 }
 
@@ -564,20 +734,27 @@ function closeModal(){
 
 // AUTH STATE
 
-client.auth.onAuthStateChange(async (event, session) => {
+client.auth.onAuthStateChange((event,session)=>{
 
- if (session) {
+ if(session){
+
   document.getElementById("authButtons").style.display = "none";
+
   document.getElementById("account").style.display = "block";
 
-  await showAccount();
+  setTimeout(showAccount,0);
 
- } else {
+ }else{
+
   document.getElementById("account").style.display = "none";
+
   document.getElementById("authButtons").style.display = "flex";
+
  }
 
 });
+
+// INITIAL SESSION CHECK
 
 showAccount();
 
