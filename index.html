@@ -580,12 +580,17 @@ function closeModal(){
 
 // AUTH STATE
 
-client.auth.onAuthStateChange((event,session)=>{
+client.auth.onAuthStateChange(async (event, session) => {
 
- if(session){
+ if (session) {
+  document.getElementById("authButtons").style.display = "none";
+  document.getElementById("account").style.display = "block";
 
-  setTimeout(showAccount,0);
+  await showAccount();
 
+ } else {
+  document.getElementById("account").style.display = "none";
+  document.getElementById("authButtons").style.display = "flex";
  }
 
 });
